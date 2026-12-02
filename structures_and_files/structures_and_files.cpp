@@ -121,6 +121,27 @@ bool readRecords(const string& inputPath, vector<Participant>& records, string& 
   return true;
 }
 
+vector<string> getDegrees(const vector<Participant>& records) {
+  vector<string> degrees;
+
+  for (size_t recordIndex = 0; recordIndex < records.size(); ++recordIndex) {
+    bool degreeExists = false;
+
+    for (size_t degreeIndex = 0; degreeIndex < degrees.size(); ++degreeIndex) {
+      if (degrees[degreeIndex] == records[recordIndex].degree) {
+        degreeExists = true;
+        break;
+      }
+    }
+
+    if (!degreeExists) {
+      degrees.push_back(records[recordIndex].degree);
+    }
+  }
+
+  return degrees;
+}
+
 string buildReport(const vector<Participant>& records, const string& requestedDegree) {
   ostringstream report;
   double totalDuration = 0;
@@ -196,29 +217,36 @@ bool saveReport(const string& outputPath, const string& reportText) {
 }
 
 int main() {
-  string inputPath;
-  string outputPath;
+  string inputPath = "input.txt";
+  string outputPath = "output.txt";
   string requestedDegree;
   string errorMessage;
   vector<Participant> records;
 
-  cout << "Enter input file path: ";
-  getline(cin, inputPath);
-
-  cout << "Enter output file path: ";
-  getline(cin, outputPath);
-
-  cout << "Enter the academic degree: ";
-  getline(cin, requestedDegree);
-
-  if (!isValidText(inputPath) || !isValidText(outputPath) || !isValidText(requestedDegree)) {
-    cout << "INVALID" << endl;
-    return 1;
-  }
-
   if (!readRecords(inputPath, records, errorMessage)) {
     cout << errorMessage << endl;
     return 1;
+  }
+
+  vector<string> degrees = getDegrees(records);
+
+  if (!degrees.empty()) {
+    int degreeChoice = 0;
+
+    cout << "Choose academic degree:" << endl;
+
+    for (size_t degreeIndex = 0; degreeIndex < degrees.size(); ++degreeIndex) {
+      cout << degreeIndex + 1 << ". " << degrees[degreeIndex] << endl;
+    }
+
+    cout << "Enter number: ";
+
+    if (!(cin >> degreeChoice) || degreeChoice < 1 || static_cast<size_t>(degreeChoice) > degrees.size()) {
+      cout << "INVALID" << endl;
+      return 1;
+    }
+
+    requestedDegree = degrees[degreeChoice - 1];
   }
 
   string reportText = buildReport(records, requestedDegree);
