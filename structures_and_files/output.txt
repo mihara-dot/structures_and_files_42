@@ -1,0 +1,7 @@
+Participants with degree: PhD
+Smith John Robert | PhD | Artificial intelligence | 20 minutes
+Taylor James Peter | PhD | Machine learning | 12.5 minutes
+Wilson Olivia Grace | PhD | Computer vision | 18 minutes
+Average duration: 16.8333 minutes
+Shortest presentation among all participants:
+Davis Michael Paul | MSc | Information systems | 9 minutes
