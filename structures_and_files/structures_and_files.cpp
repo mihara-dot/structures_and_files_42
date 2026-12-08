@@ -47,7 +47,9 @@ bool isValidText(const string& text) {
   }
 
   for (size_t symbolIndex = 0; symbolIndex < text.size(); ++symbolIndex) {
-    if (static_cast<unsigned char>(text[symbolIndex]) > 127) {
+    unsigned char symbol = text[symbolIndex];
+    
+    if (symbol > 127) {
       return false;
     }
   }
@@ -186,7 +188,7 @@ string buildReport(const vector<Participant>& records, const string& requestedDe
       }
     }
 
-    const Participant& shortest = records[shortestIndex];
+    Participant shortest = records[shortestIndex];
 
     report << shortest.surname << " "
            << shortest.firstName << " "
